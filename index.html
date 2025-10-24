@@ -1,0 +1,3462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GEN-Z Social • Home</title>
+<style>
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+}
+.header {
+  position: fixed;
+  top: 80px;
+  text-align: center;
+  width: 100%;
+}
+.header .logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ff416c;
+  letter-spacing: 0.5px;
+}
+.subtitle {
+  color: #777;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.container {
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  margin-top: 20px;
+  position: fixed;
+  top: 200px;
+}
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  color: #333;
+  background: #fff;
+}
+input:focus {
+  border-color: #ff416c;
+  outline: none;
+  box-shadow: 0 0 5px rgba(255,65,108,0.3);
+}
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  color: #777;
+}
+
+.date-box {
+  position: relative;
+}
+.date-box input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  color: #555;
+  background: #fff;
+}
+.date-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 14px;
+  pointer-events: none;
+}
+input[type="date"]:focus + .date-placeholder,
+input[type="date"]:valid + .date-placeholder {
+  display: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #ff416c;
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+button:hover {
+  background: #e13e5f;
+}
+p {
+  font-size: 14px;
+  margin-top: 10px;
+  color: #444;
+}
+a {
+  color: #ff416c;
+  text-decoration: none;
+  font-weight: 500;
+}
+a:hover {
+  text-decoration: underline;
+}
+.back-btn {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 13px;
+  color: #333;
+}
+footer {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* Social Media Styles */
+.social-container {
+  width: 100%;
+  height: 100%;
+  background: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  z-index: 100;
+}
+
+.social-container.active {
+  transform: translateY(0);
+}
+
+.social-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #ff416c;
+  color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.social-header-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.social-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Navigation Tabs */
+.social-tabs {
+  display: flex;
+  background: white;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 60px;
+  z-index: 90;
+}
+
+.social-tab {
+  flex: 1;
+  padding: 15px;
+  text-align: center;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-bottom: 3px solid transparent;
+}
+
+.social-tab.active {
+  color: #ff416c;
+  border-bottom-color: #ff416c;
+}
+
+.social-tab:hover {
+  background: #f8f9fa;
+}
+
+/* Create Post Box */
+.create-post-box {
+  background: white;
+  margin: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.post-input-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.user-avatar-small {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ff416c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  font-size: 16px;
+}
+
+.post-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 24px;
+  background: #f0f2f5;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.post-input:hover {
+  background: #e4e6e9;
+}
+
+.post-actions {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.post-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  color: #666;
+  font-weight: 500;
+}
+
+.post-action:hover {
+  background: #f0f2f5;
+}
+
+/* News Feed */
+.news-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px 16px;
+}
+
+.post-card {
+  background: white;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+}
+
+.post-user-info {
+  flex: 1;
+}
+
+.post-user-name {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.post-time {
+  font-size: 12px;
+  color: #666;
+}
+
+.post-content {
+  padding: 0 16px 12px;
+}
+
+.post-text {
+  margin-bottom: 12px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.post-image {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.post-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  color: #666;
+  font-size: 14px;
+}
+
+.post-actions-buttons {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+}
+
+.post-action-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  border: none;
+  background: none;
+  color: #666;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+  border-radius: 4px;
+}
+
+.post-action-button:hover {
+  background: #f0f2f5;
+}
+
+/* Friends Page */
+.friends-container {
+  padding: 16px;
+  background: #f0f2f5;
+  min-height: 100%;
+}
+
+.friends-section {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.friend-requests-grid, .friends-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.friend-request-card, .friend-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.friend-request-card:hover, .friend-card:hover {
+  background: #f8f9fa;
+}
+
+.friend-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ff416c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  font-size: 18px;
+}
+
+.friend-info {
+  flex: 1;
+}
+
+.friend-name {
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.friend-mutual {
+  font-size: 12px;
+  color: #666;
+}
+
+.friend-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.accept-button, .reject-button, .message-button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.accept-button {
+  background: #ff416c;
+  color: white;
+}
+
+.accept-button:hover {
+  background: #e13e5f;
+}
+
+.reject-button {
+  background: #e4e6eb;
+  color: #333;
+}
+
+.reject-button:hover {
+  background: #d8dadf;
+}
+
+.message-button {
+  background: #1877f2;
+  color: white;
+}
+
+.message-button:hover {
+  background: #166fe5;
+}
+
+/* Notifications Page */
+.notifications-container {
+  padding: 16px;
+  background: #f0f2f5;
+  min-height: 100%;
+}
+
+.notification-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.3s;
+}
+
+.notification-card:hover {
+  background: #f8f9fa;
+}
+
+.notification-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ff416c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  font-size: 16px;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-text {
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.notification-time {
+  font-size: 12px;
+  color: #666;
+}
+
+.notification-action {
+  padding: 6px 12px;
+  background: #ff416c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.notification-action:hover {
+  background: #e13e5f;
+}
+
+/* Messenger Tab Styles */
+.messenger-tab-container {
+  padding: 16px;
+  background: #f0f2f5;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.messenger-search-container {
+  padding: 12px 16px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.messenger-search-box {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 20px;
+  border: 1px solid #e0e0e0;
+  background: #f0f2f5;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.messenger-search-box:focus {
+  border-color: #ff416c;
+  box-shadow: 0 0 0 2px rgba(255,65,108,0.1);
+}
+
+/* Search Results */
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+  display: none;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s;
+}
+
+.search-result-item:hover {
+  background: #f8f9fa;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+/* Inbox History */
+.messenger-inbox-container {
+  flex: 1;
+  overflow-y: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.messenger-conversation {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.messenger-conversation:hover {
+  background-color: #f0f2f5;
+}
+
+.messenger-conversation.active {
+  background-color: #e3f2fd;
+  border-left: 4px solid #ff416c;
+}
+
+.messenger-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ff416c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  font-weight: bold;
+  color: white;
+  font-size: 16px;
+  position: relative;
+}
+
+/* Online Status Indicator */
+.online-status {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  background: #4CAF50;
+  border: 2px solid white;
+  border-radius: 50%;
+  display: none;
+}
+
+.online-status.active {
+  display: block;
+}
+
+/* Search result avatar with online status */
+.search-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ff416c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  font-weight: bold;
+  color: white;
+  font-size: 14px;
+  position: relative;
+}
+
+.messenger-conversation-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.messenger-conversation-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.messenger-conversation-name {
+  font-weight: 600;
+  font-size: 17px;
+  color: #1c1e21;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.messenger-conversation-time {
+  font-size: 12px;
+  color: #65676b;
+}
+
+.messenger-conversation-preview {
+  font-size: 13px;
+  color: #65676b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Chat View Styles */
+.messenger-chat-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 10;
+}
+
+.messenger-chat-view.active {
+  transform: translateX(0);
+}
+
+.messenger-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px;
+  background: #ff416c;
+  color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.chat-back-button {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 12px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  width: auto;
+  min-width: 60px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.chat-back-button:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateX(-2px);
+}
+
+.messenger-chat-recipient-name {
+  font-weight: 700;
+  font-size: 17px;
+  background: rgba(255,255,255,0.15);
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  min-width: 120px;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.messenger-chat-recipient-name::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.messenger-chat-recipient-name:hover::before {
+  left: 100%;
+}
+
+.messenger-chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f0f2f5;
+}
+
+.messenger-message {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+  position: relative;
+  animation: messageAppear 0.3s ease;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.messenger-received {
+  align-self: flex-start;
+  background-color: white;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.messenger-sent {
+  align-self: flex-end;
+  background: #ff416c;
+  color: white;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 1px 2px rgba(255,65,108,0.3);
+}
+
+.messenger-message-time {
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: 0.7;
+  text-align: right;
+}
+
+.messenger-chat-input-container {
+  display: flex;
+  padding: 16px;
+  border-top: 1px solid #e5e5e5;
+  background-color: white;
+  gap: 8px;
+}
+
+.messenger-chat-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 24px;
+  border: 1px solid #e0e0e0;
+  outline: none;
+  font-size: 14px;
+  transition: border 0.3s;
+}
+
+.messenger-chat-input:focus {
+  border-color: #ff416c;
+}
+
+.messenger-send-button {
+  background: #ff416c;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.messenger-send-button:hover {
+  background: #e13e5f;
+}
+
+.messenger-send-button:active {
+  transform: scale(0.95);
+}
+
+/* No conversations message */
+.no-conversations {
+  text-align: center;
+  padding: 40px 20px;
+  color: #65676b;
+  font-size: 14px;
+}
+
+.no-conversations h3 {
+  margin-bottom: 8px;
+  color: #1c1e21;
+}
+
+/* Loading spinner */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #ff416c;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  border-top: 1px solid #e0e0e0;
+  z-index: 1000;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: color 0.3s;
+  color: #666;
+  position: relative;
+}
+
+.nav-item.active {
+  color: #ff416c;
+}
+
+.nav-icon {
+  font-size: 20px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.nav-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #ff416c;
+  color: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.no-posts {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.no-posts h3 {
+  margin-bottom: 8px;
+  color: #333;
+}
+
+/* Side Menu */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100%;
+  background: white;
+  box-shadow: -2px 0 15px rgba(0,0,0,0.1);
+  transition: right 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-menu.active {
+  right: 0;
+}
+
+.side-menu-header {
+  background: #ff416c;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.side-menu-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.close-menu {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.3s;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-menu:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.profile-section {
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ff416c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: white;
+  border: 3px solid #ff416c;
+}
+
+/* Profile Name with Verified Badge */
+.profile-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.profile-email {
+  font-size: 14px;
+  color: #666;
+}
+
+.info-section {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.info-box {
+  background: #f8f9fa;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.info-label {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.edit-button {
+  background: none;
+  border: none;
+  color: #ff416c;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+}
+
+.edit-button:hover {
+  background: rgba(255, 65, 108, 0.1);
+}
+
+/* Edit Form Styles */
+.edit-form {
+  display: none;
+  margin-top: 10px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.edit-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.edit-input:focus {
+  border-color: #ff416c;
+  outline: none;
+  box-shadow: 0 0 5px rgba(255, 65, 108, 0.3);
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.cancel-button {
+  padding: 8px 16px;
+  background: #6c757d;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.cancel-button:hover {
+  background: #5a6268;
+}
+
+.save-button {
+  padding: 8px 16px;
+  background: #ff416c;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.save-button:hover {
+  background: #e13e5f;
+}
+
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: none;
+}
+
+.menu-overlay.active {
+  display: block;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: modalAppear 0.3s ease;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 18px;
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.close-modal:hover {
+  background: #f5f5f5;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #ff416c;
+  outline: none;
+  box-shadow: 0 0 5px rgba(255,65,108,0.3);
+}
+
+.modal-footer {
+  padding: 20px;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.submit-button {
+  padding: 10px 20px;
+  background: #ff416c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.submit-button:hover {
+  background: #e13e5f;
+}
+
+/* Verified Badge Styles */
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 1px;
+  vertical-align: middle;
+}
+
+.verified-badge svg {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+/* Status Colors */
+.status-pending {
+  color: #ff9800;
+  font-weight: 600;
+}
+
+.status-approved {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.status-rejected {
+  color: #f44336;
+  font-weight: 600;
+}
+
+.logout-section {
+  padding: 20px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.logout-button {
+  width: 100%;
+  padding: 12px;
+  background: #ff416c;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.logout-button:hover {
+  background: #e13e5f;
+}
+
+@media screen and (max-width: 400px) {
+  .container {
+    width: 95%;
+    top: 180px;
+  }
+  
+  .social-header h1 {
+    font-size: 18px;
+  }
+  
+  .social-tab {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+  
+  .create-post-box {
+    margin: 12px;
+    padding: 12px;
+  }
+  
+  .news-feed {
+    padding: 0 12px 12px;
+  }
+  
+  .friend-request-card, .friend-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .friend-actions {
+    width: 100%;
+    justify-content: center;
+  }
+    .messenger-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+  
+  .messenger-message {
+    max-width: 85%;
+  }
+  
+  .chat-back-button {
+    padding: 6px 12px;
+    font-size: 14px;
+    min-width: 50px;
+  }
+  
+  .messenger-chat-recipient-name {
+    font-size: 15px;
+    padding: 8px 16px;
+    min-width: 100px;
+  }
+  
+  .side-menu {
+    width: 280px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">🔥 GEN-Z Social</div>
+  <div class="subtitle">Connect with friends and the world around you</div>
+</div>
+
+<!-- Login Page -->
+<div class="container" id="loginPage">
+  <input type="email" id="loginEmail" placeholder="Email">
+  <div class="input-wrapper">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <span class="eye-icon" onclick="togglePassword('loginPassword')">👁️</span>
+  </div>
+  <button onclick="login()">Login</button>
+  <p><a href="#" onclick="showPage('forgotPage')">Forgot Password?</a></p>
+  <p>Don't have an account? <a href="#" onclick="showPage('signupPage')">Sign Up</a></p>
+</div>
+
+<!-- Signup Page -->
+<div class="container" id="signupPage" style="display:none;">
+  <input type="text" id="signupName" placeholder="Full Name">
+  <input type="text" id="signupMobile" placeholder="Mobile Number">
+  <input type="email" id="signupEmail" placeholder="Email">
+  <div class="date-box">
+    <input type="date" id="signupDOB" required>
+    <span class="date-placeholder">Date of Birth</span>
+  </div>
+  <input type="text" id="signupAddress" placeholder="Address">
+  <div class="input-wrapper">
+    <input type="password" id="signupPassword" placeholder="Password">
+    <span class="eye-icon" onclick="togglePassword('signupPassword')">👁️</span>
+  </div>
+  <button onclick="signup()">Sign Up</button>
+  <a href="#" class="back-btn" onclick="showPage('loginPage')">← Back to Login</a>
+</div>
+
+<!-- Forgot Password Page -->
+<div class="container" id="forgotPage" style="display:none;">
+  <input type="email" id="forgotEmail" placeholder="Enter your registered email">
+  <button onclick="resetPass()">Send Reset Link</button>
+  <a href="#" class="back-btn" onclick="showPage('loginPage')">← Back to Login</a>
+</div>
+
+<!-- Social Media Interface -->
+<div class="social-container" id="socialContainer">
+  <!-- Header -->
+  <div class="social-header">
+    <div class="social-header-left">
+      <h1>🔥 GEN-Z Social</h1>
+    </div>
+    <button class="menu-button" onclick="toggleSideMenu()">
+      <div class="menu-line"></div>
+      <div class="menu-line"></div>
+      <div class="menu-line"></div>
+    </button>
+  </div>
+  
+  <!-- Navigation Tabs -->
+  <div class="social-tabs">
+    <div class="social-tab active" onclick="switchTab('feed')">Feed</div>
+    <div class="social-tab" onclick="switchTab('friends')">Friends</div>
+    <div class="social-tab" onclick="switchTab('notifications')">
+      Notifications
+      <span class="nav-badge" id="notificationBadge" style="display: none;">3</span>
+    </div>
+    <div class="social-tab" onclick="switchTab('messenger')">
+      Messenger
+      <span class="nav-badge" id="messengerBadge" style="display: none;">5</span>
+    </div>
+  </div>
+  
+  <!-- Feed Tab Content -->
+  <div class="tab-content" id="feedTab">
+    <!-- Create Post Box -->
+    <div class="create-post-box">
+      <div class="post-input-container">
+        <div class="user-avatar-small" id="currentUserAvatar">U</div>
+        <div class="post-input" onclick="openCreatePostModal()">
+          What's on your mind?
+        </div>
+      </div>
+      <div class="post-actions">
+        <div class="post-action" onclick="openCreatePostModal()">
+          📝 Post
+        </div>
+        <div class="post-action" onclick="openPhotoPostModal()">
+          📷 Photo
+        </div>
+        <div class="post-action" onclick="openFeelingPostModal()">
+          😊 Feeling
+        </div>
+      </div>
+    </div>
+    
+    <!-- News Feed -->
+    <div class="news-feed" id="newsFeed">
+      <div class="no-posts" id="noPosts">
+        <h3>No posts yet</h3>
+        <p>Be the first to share something!</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Friends Tab Content -->
+  <div class="tab-content" id="friendsTab" style="display:none;">
+    <div class="friends-container">
+      <!-- Friend Requests -->
+      <div class="friends-section">
+        <h3 class="section-title">Friend Requests</h3>
+        <div class="friend-requests-grid" id="friendRequestsGrid">
+          <div style="text-align: center; color: #666; padding: 20px;">No friend requests</div>
+        </div>
+      </div>
+      
+      <!-- All Friends -->
+      <div class="friends-section">
+        <h3 class="section-title">Your Friends</h3>
+        <div class="friends-grid" id="friendsGrid">
+          <div style="text-align: center; color: #666; padding: 20px;">No friends yet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Notifications Tab Content -->
+  <div class="tab-content" id="notificationsTab" style="display:none;">
+    <div class="notifications-container" id="notificationsContainer">
+      <div style="text-align: center; color: #666; padding: 40px 20px;">No notifications</div>
+    </div>
+  </div>
+  
+  <!-- Messenger Tab Content -->
+  <div class="tab-content" id="messengerTab" style="display:none;">
+    <div class="messenger-tab-container">
+      <!-- Search box -->
+      <div class="messenger-search-container">
+        <input type="text" class="messenger-search-box" id="userSearchBox" placeholder="Search users or type 'add username' to send friend request...">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      
+      <!-- Inbox history -->
+      <div class="messenger-inbox-container" id="inboxContainer">
+        <div class="no-conversations" id="noConversations">
+          <h3>No conversations yet</h3>
+          <p>Search for users above to start chatting!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="switchTab('feed')">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label">Home</div>
+    </div>
+    <div class="nav-item" onclick="switchTab('friends')">
+      <div class="nav-icon">👥</div>
+      <div class="nav-label">Friends</div>
+    </div>
+    <div class="nav-item" onclick="switchTab('notifications')">
+      <div class="nav-icon">🔔</div>
+      <div class="nav-label">Alerts</div>
+      <span class="nav-badge" id="bottomNotificationBadge" style="display: none;">3</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('messenger')">
+      <div class="nav-icon">💬</div>
+      <div class="nav-label">Chat</div>
+      <span class="nav-badge" id="bottomMessengerBadge" style="display: none;">5</span>
+    </div>
+    <div class="nav-item" onclick="toggleSideMenu()">
+      <div class="nav-icon">☰</div>
+      <div class="nav-label">Menu</div>
+    </div>
+  </div>
+</div>
+
+<!-- Chat View -->
+<div class="messenger-chat-view" id="messengerChatView">
+  <div class="messenger-chat-header">
+    <button class="chat-back-button" onclick="goBackToMessenger()">Back</button>
+    <div class="messenger-chat-recipient-name" id="messengerChatRecipientName">
+      <span class="chat-online-status" id="chatOnlineStatus" style="display: none;"></span>
+      <span id="chatUserName">User</span>
+    </div>
+  </div>
+  
+  <div class="messenger-chat-messages" id="messengerChatMessages">
+    <div style="text-align: center; color: #666; padding: 20px;">No messages yet. Start the conversation!</div>
+  </div>
+  
+  <div class="messenger-chat-input-container">
+    <input type="text" class="messenger-chat-input" id="messengerChatInput" placeholder="Type a message...">
+    <button class="messenger-send-button" id="messengerSendButton">send</button>
+  </div>
+</div>
+
+<!-- Side Menu -->
+<div class="menu-overlay" id="menuOverlay" onclick="toggleSideMenu()"></div>
+<div class="side-menu" id="sideMenu">
+  <div class="side-menu-header">
+    <button class="close-menu" onclick="toggleSideMenu()">×</button>
+    <h2>My Profile</h2>
+  </div>
+  
+  <div class="profile-section">
+    <div class="profile-avatar" id="profileAvatar">U</div>
+    <div class="profile-name" id="profileName">User Name</div>
+    <div class="profile-email" id="profileEmail">user@example.com</div>
+  </div>
+  
+  <div class="info-section">
+    <!-- Name Field -->
+    <div class="info-box">
+      <div class="info-label">Full Name</div>
+      <div class="info-value">
+        <span id="displayName">User Name</span>
+        <button class="edit-button" onclick="toggleEditForm('name')">✏️</button>
+      </div>
+      <div class="edit-form" id="editFormName">
+        <input type="text" class="edit-input" id="editInputName" placeholder="Enter your name">
+        <div class="edit-buttons">
+          <button class="cancel-button" onclick="cancelEdit('name')">Cancel</button>
+          <button class="save-button" onclick="saveEdit('name')">Save</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile Field -->
+    <div class="info-box">
+      <div class="info-label">Mobile Number</div>
+      <div class="info-value">
+        <span id="displayMobile">+880 1234 567890</span>
+        <button class="edit-button" onclick="toggleEditForm('mobile')">✏️</button>
+      </div>
+      <div class="edit-form" id="editFormMobile">
+        <input type="tel" class="edit-input" id="editInputMobile" placeholder="Enter mobile number">
+        <div class="edit-buttons">
+          <button class="cancel-button" onclick="cancelEdit('mobile')">Cancel</button>
+          <button class="save-button" onclick="saveEdit('mobile')">Save</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Email Field -->
+    <div class="info-box">
+      <div class="info-label">Email Address</div>
+      <div class="info-value">
+        <span id="displayEmail">user@example.com</span>
+        <button class="edit-button" onclick="toggleEditForm('email')">✏️</button>
+      </div>
+      <div class="edit-form" id="editFormEmail">
+        <input type="email" class="edit-input" id="editInputEmail" placeholder="Enter email address">
+        <div class="edit-buttons">
+          <button class="cancel-button" onclick="cancelEdit('email')">Cancel</button>
+          <button class="save-button" onclick="saveEdit('email')">Save</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Address Field -->
+    <div class="info-box">
+      <div class="info-label">Address</div>
+      <div class="info-value">
+        <span id="displayAddress">Not set</span>
+        <button class="edit-button" onclick="toggleEditForm('address')">✏️</button>
+      </div>
+      <div class="edit-form" id="editFormAddress">
+        <input type="text" class="edit-input" id="editInputAddress" placeholder="Enter your address">
+        <div class="edit-buttons">
+          <button class="cancel-button" onclick="cancelEdit('address')">Cancel</button>
+          <button class="save-button" onclick="saveEdit('address')">Save</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Date of Birth Field -->
+    <div class="info-box">
+      <div class="info-label">Date of Birth</div>
+      <div class="info-value">
+        <span id="displayDOB">January 1, 2000</span>
+        <button class="edit-button" onclick="toggleEditForm('dob')">✏️</button>
+      </div>
+      <div class="edit-form" id="editFormDOB">
+        <input type="date" class="edit-input" id="editInputDOB">
+        <div class="edit-buttons">
+          <button class="cancel-button" onclick="cancelEdit('dob')">Cancel</button>
+          <button class="save-button" onclick="saveEdit('dob')">Save</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Account Created (Read-only) -->
+    <div class="info-box">
+      <div class="info-label">Account Created</div>
+      <div class="info-value">
+        <span id="displayCreated">January 1, 2024</span>
+      </div>
+    </div>
+    
+    <!-- Verification Status -->
+    <div class="info-box">
+      <div class="info-label">Verification Status</div>
+      <div class="info-value">
+        <span id="verificationStatus">Not Verified</span>
+        <button class="edit-button" onclick="openVerificationModal()">✏️</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="logout-section">
+    <button class="logout-button" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- Create Post Modal -->
+<div class="modal-overlay" id="createPostModal" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Create Post</h3>
+      <button class="close-modal" onclick="closeCreatePostModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="post-input-container">
+        <div class="user-avatar-small" id="modalUserAvatar">U</div>
+        <div>
+          <div class="post-user-name" id="modalUserName">User Name</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <textarea id="postContent" placeholder="What's on your mind?" rows="5"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Add Image (URL)</label>
+        <input type="text" id="postImageUrl" placeholder="https://example.com/image.jpg">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="cancel-button" onclick="closeCreatePostModal()">Cancel</button>
+      <button class="submit-button" onclick="createPost()">Post</button>
+    </div>
+  </div>
+</div>
+
+<!-- Verification Modal -->
+<div class="modal-overlay" id="verificationModal" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Apply for Verified Badge</h3>
+      <button class="close-modal" onclick="closeVerificationModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p>Apply to get the verified badge next to your name. This helps others identify your authentic account.</p>
+      <div class="form-group">
+        <label>Why should you be verified?</label>
+        <textarea id="verificationReason" placeholder="Explain why you should receive the verified badge..." rows="4"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Your Category</label>
+        <select id="verificationCategory">
+          <option value="public_figure">Public Figure</option>
+          <option value="brand">Brand/Business</option>
+          <option value="influencer">Content Creator</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="cancel-button" onclick="closeVerificationModal()">Cancel</button>
+      <button class="submit-button" onclick="submitVerificationRequest()">Submit Application</button>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 GEN-Z Social • All rights reserved</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { 
+  getAuth, 
+  createUserWithEmailAndPassword, 
+  signInWithEmailAndPassword, 
+  sendPasswordResetEmail, 
+  signOut,
+  onAuthStateChanged 
+} from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+import { 
+  getFirestore, 
+  setDoc, 
+  doc, 
+  getDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+  addDoc,
+  onSnapshot,
+  orderBy,
+  serverTimestamp,
+  updateDoc,
+  deleteDoc
+} from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDA3y67A-d77q1zwh5_GHtYundQyudvbdc",
+  authDomain: "freefire-7f9b7.firebaseapp.com",
+  projectId: "freefire-7f9b7",
+  storageBucket: "freefire-7f9b7.appspot.com",
+  messagingSenderId: "69091172437",
+  appId: "1:69091172437:web:fd82e4ded5d5252bf4b4dc"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Global variables
+let currentUser = null;
+let currentChatUser = null;
+let allUsers = [];
+let searchTimeout = null;
+let userProfileData = null;
+let onlineUsers = new Set();
+let posts = [];
+let friends = [];
+let friendRequests = [];
+let notifications = [];
+let currentActiveTab = 'feed';
+
+// Badge points generator function
+function generateBadgePoints() {
+  function starPoints(cx, cy, spikes, outerR, innerR, startDeg = -90){
+    const pts = [];
+    const step = 360 / (spikes * 2);
+    for(let i = 0; i < spikes * 2; i++){
+      const angle = (startDeg + i * step) * Math.PI / 180;
+      const r = (i % 2 === 0) ? outerR : innerR;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      pts.push(x.toFixed(2) + ',' + y.toFixed(2));
+    }
+    return pts.join(' ');
+  }
+
+  const cx = 256, cy = 256;
+  const spikes = 10;
+  const outerR = 220;
+  const innerR = 175;
+  
+  return starPoints(cx, cy, spikes, outerR, innerR);
+}
+
+// Initialize badge points
+const badgePoints = generateBadgePoints();
+
+// Verified Badge template
+const verifiedBadgeHTML = '<span class="verified-badge"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><polygon fill="none" stroke="white" stroke-width="16" points="' + badgePoints + '" transform="rotate(15 256 256)"></polygon><polygon fill="#0085FF" points="' + badgePoints + '" transform="rotate(15 256 256)"></polygon><polyline points="176,268 240,332 344,216" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+// Basic Functions
+window.showPage = function(pageId) {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('signupPage').style.display = 'none';
+  document.getElementById('forgotPage').style.display = 'none';
+  document.getElementById(pageId).style.display = 'block';
+};
+
+window.togglePassword = function(id) {
+  let input = document.getElementById(id);
+  input.type = (input.type === "password") ? "text" : "password";
+};
+
+// Authentication Functions
+window.signup = async function() {
+  const name = document.getElementById("signupName").value;
+  const mobile = document.getElementById("signupMobile").value;
+  const email = document.getElementById("signupEmail").value;
+  const dob = document.getElementById("signupDOB").value;
+  const address = document.getElementById("signupAddress").value;
+  const password = document.getElementById("signupPassword").value;
+
+  if (!name || !mobile || !email || !dob || !password) {
+    alert("All fields are required");
+    return;
+  }
+
+  try {
+    const res = await createUserWithEmailAndPassword(auth, email, password);
+    await setDoc(doc(db, "users", res.user.uid), {
+      uid: res.user.uid,
+      name: name,
+      mobile: mobile,
+      email: email,
+      dob: dob,
+      address: address,
+      createdAt: serverTimestamp()
+    });
+    alert("Account created successfully!");
+    showPage("loginPage");
+  } catch (e) {
+    alert("Error: " + e.message);
+  }
+};
+
+window.login = async function() {
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (e) {
+    alert(e.message);
+  }
+};
+
+window.resetPass = async function() {
+  const email = document.getElementById("forgotEmail").value;
+  try {
+    await sendPasswordResetEmail(auth, email);
+    alert("Reset link sent!");
+  } catch (e) {
+    alert(e.message);
+  }
+};
+
+// Profile Management Functions
+window.toggleEditForm = function(field) {
+  const allEditForms = document.querySelectorAll('.edit-form');
+  allEditForms.forEach(form => {
+    form.style.display = 'none';
+  });
+  
+  const editForm = document.getElementById('editForm' + field.charAt(0).toUpperCase() + field.slice(1));
+  const currentValue = document.getElementById('display' + field.charAt(0).toUpperCase() + field.slice(1)).textContent;
+  const editInput = document.getElementById('editInput' + field.charAt(0).toUpperCase() + field.slice(1));
+  
+  if (field === 'dob') {
+    const date = new Date(currentValue);
+    const formattedDate = date.toISOString().split('T')[0];
+    editInput.value = formattedDate;
+  } else {
+    editInput.value = currentValue;
+  }
+  
+  editForm.style.display = 'block';
+};
+
+window.cancelEdit = function(field) {
+  const editForm = document.getElementById('editForm' + field.charAt(0).toUpperCase() + field.slice(1));
+  editForm.style.display = 'none';
+};
+
+window.saveEdit = async function(field) {
+  if (!currentUser) return;
+  
+  const editInput = document.getElementById('editInput' + field.charAt(0).toUpperCase() + field.slice(1));
+  const newValue = editInput.value.trim();
+  const displayElement = document.getElementById('display' + field.charAt(0).toUpperCase() + field.slice(1));
+  const editForm = document.getElementById('editForm' + field.charAt(0).toUpperCase() + field.slice(1));
+  
+  if (!newValue) {
+    alert('Please enter a value');
+    return;
+  }
+  
+  try {
+    await updateDoc(doc(db, "users", currentUser.uid), {
+      [field]: newValue
+    });
+    
+    userProfileData[field] = newValue;
+    
+    if (field === 'dob') {
+      const date = new Date(newValue);
+      displayElement.textContent = date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    } else if (field === 'name') {
+      displayElement.textContent = newValue;
+      const isVerified = await checkUserVerification(currentUser.uid);
+      const verifiedBadge = isVerified ? verifiedBadgeHTML : '';
+      document.getElementById('profileName').innerHTML = newValue + verifiedBadge;
+      document.getElementById('profileAvatar').textContent = newValue.charAt(0).toUpperCase();
+      document.getElementById('currentUserAvatar').textContent = newValue.charAt(0).toUpperCase();
+      document.getElementById('modalUserAvatar').textContent = newValue.charAt(0).toUpperCase();
+      document.getElementById('modalUserName').textContent = newValue;
+    } else if (field === 'address') {
+      displayElement.textContent = newValue;
+    } else {
+      displayElement.textContent = newValue;
+      if (field === 'email') {
+        document.getElementById('profileEmail').textContent = newValue;
+      }
+    }
+    
+    editForm.style.display = 'none';
+    alert('Profile updated successfully!');
+    
+  } catch (error) {
+    console.error('Error updating profile:', error);
+    alert('Error updating profile. Please try again.');
+  }
+};
+
+// Side Menu Functions
+window.toggleSideMenu = function() {
+  const sideMenu = document.getElementById('sideMenu');
+  const menuOverlay = document.getElementById('menuOverlay');
+  sideMenu.classList.toggle('active');
+  menuOverlay.classList.toggle('active');
+};
+
+// Load user data from Firestore
+async function loadUserData() {
+  if (!currentUser) return;
+  
+  try {
+    const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+    if (userDoc.exists()) {
+      userProfileData = userDoc.data();
+      updateProfileUI();
+    }
+  } catch (error) {
+    console.error("Error loading user data:", error);
+  }
+}
+
+// Update profile UI in side menu
+async function updateProfileUI() {
+  if (!userProfileData) return;
+  
+  document.getElementById('profileAvatar').textContent = userProfileData.name.charAt(0).toUpperCase();
+  document.getElementById('profileEmail').textContent = userProfileData.email;
+  
+  const isVerified = await checkUserVerification(currentUser.uid);
+  const verifiedBadge = isVerified ? verifiedBadgeHTML : '';
+  
+  document.getElementById('profileName').innerHTML = userProfileData.name + verifiedBadge;
+  
+  document.getElementById('displayName').textContent = userProfileData.name;
+  document.getElementById('displayMobile').textContent = userProfileData.mobile;
+  document.getElementById('displayEmail').textContent = userProfileData.email;
+  document.getElementById('displayAddress').textContent = userProfileData.address || 'Not set';
+  
+  const dob = new Date(userProfileData.dob);
+  document.getElementById('displayDOB').textContent = dob.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+  
+  if (userProfileData.createdAt) {
+    const created = userProfileData.createdAt.toDate();
+    document.getElementById('displayCreated').textContent = created.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  } else {
+    document.getElementById('displayCreated').textContent = 'Recently';
+  }
+  
+  loadVerificationStatus();
+  loadCurrentUserInfo();
+}
+
+// Social Media Functions
+window.showSocial = function() {
+  document.getElementById('socialContainer').classList.add('active');
+  document.querySelector('footer').style.display = 'none';
+  loadCurrentUserInfo();
+  loadPosts();
+  loadFriendRequests();
+  loadFriends();
+  loadNotifications();
+  setupSearch();
+  setupMessageSending();
+  setupConversationsListener();
+  setupOnlineStatusListener();
+};
+
+window.switchTab = function(tabName) {
+  // Hide all tabs
+  document.getElementById('feedTab').style.display = 'none';
+  document.getElementById('friendsTab').style.display = 'none';
+  document.getElementById('notificationsTab').style.display = 'none';
+  document.getElementById('messengerTab').style.display = 'none';
+  
+  // Remove active class from all tabs
+  document.querySelectorAll('.social-tab').forEach(tab => {
+    tab.classList.remove('active');
+  });
+  
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.remove('active');
+  });
+  
+  // Show selected tab
+  document.getElementById(tabName + 'Tab').style.display = 'block';
+  
+  // Add active class to selected tab
+  document.querySelectorAll('.social-tab').forEach(tab => {
+    if (tab.textContent.includes(getTabDisplayName(tabName))) {
+      tab.classList.add('active');
+    }
+  });
+  
+  document.querySelectorAll('.nav-item').forEach(item => {
+    if (item.querySelector('.nav-label').textContent === getNavDisplayName(tabName)) {
+      item.classList.add('active');
+    }
+  });
+  
+  currentActiveTab = tabName;
+  
+  // Hide chat view when switching tabs
+  document.getElementById('messengerChatView').classList.remove('active');
+};
+
+function getTabDisplayName(tabName) {
+  const names = {
+    'feed': 'Feed',
+    'friends': 'Friends',
+    'notifications': 'Notifications',
+    'messenger': 'Messenger'
+  };
+  return names[tabName] || tabName;
+}
+
+function getNavDisplayName(tabName) {
+  const names = {
+    'feed': 'Home',
+    'friends': 'Friends',
+    'notifications': 'Alerts',
+    'messenger': 'Chat'
+  };
+  return names[tabName] || tabName;
+}
+
+// Load current user info for social features
+function loadCurrentUserInfo() {
+  if (!userProfileData) return;
+  
+  document.getElementById('currentUserAvatar').textContent = userProfileData.name.charAt(0).toUpperCase();
+  document.getElementById('modalUserAvatar').textContent = userProfileData.name.charAt(0).toUpperCase();
+  document.getElementById('modalUserName').textContent = userProfileData.name;
+}
+
+// Post System
+window.openCreatePostModal = function() {
+  document.getElementById('createPostModal').style.display = 'flex';
+  document.getElementById('postContent').value = '';
+  document.getElementById('postImageUrl').value = '';
+};
+
+window.closeCreatePostModal = function() {
+  document.getElementById('createPostModal').style.display = 'none';
+};
+
+window.openPhotoPostModal = function() {
+  openCreatePostModal();
+  alert('Photo upload feature will be added soon!');
+};
+
+window.openFeelingPostModal = function() {
+  openCreatePostModal();
+  alert('Feeling/Activity feature will be added soon!');
+};
+
+window.createPost = async function() {
+  const content = document.getElementById('postContent').value.trim();
+  const imageUrl = document.getElementById('postImageUrl').value.trim();
+  
+  if (!content) {
+    alert('Please write something to post.');
+    return;
+  }
+  
+  try {
+    await addDoc(collection(db, "posts"), {
+      userId: currentUser.uid,
+      userName: userProfileData.name,
+      userAvatar: userProfileData.name.charAt(0).toUpperCase(),
+      content: content,
+      imageUrl: imageUrl || null,
+      likes: 0,
+      comments: 0,
+      shares: 0,
+      timestamp: serverTimestamp(),
+      likedBy: []
+    });
+    
+    closeCreatePostModal();
+    loadPosts();
+    
+  } catch (error) {
+    console.error('Error creating post:', error);
+    alert('Error creating post. Please try again.');
+  }
+};
+
+async function loadPosts() {
+  try {
+    const postsRef = collection(db, "posts");
+    const q = query(postsRef, orderBy("timestamp", "desc"));
+    const querySnapshot = await getDocs(q);
+    
+    posts = [];
+    querySnapshot.forEach((doc) => {
+      posts.push({
+        id: doc.id,
+        ...doc.data()
+      });
+    });
+    
+    displayPosts();
+  } catch (error) {
+    console.error('Error loading posts:', error);
+  }
+}
+
+function displayPosts() {
+  const newsFeed = document.getElementById('newsFeed');
+  const noPosts = document.getElementById('noPosts');
+  
+  if (posts.length === 0) {
+    noPosts.style.display = 'block';
+    newsFeed.innerHTML = '';
+    return;
+  }
+  
+  noPosts.style.display = 'none';
+  newsFeed.innerHTML = '';
+  
+  posts.forEach(post => {
+    const postElement = createPostElement(post);
+    newsFeed.appendChild(postElement);
+  });
+}
+
+function createPostElement(post) {
+  const postDiv = document.createElement('div');
+  postDiv.className = 'post-card';
+  
+  const postTime = post.timestamp ? formatTime(post.timestamp) : 'Recently';
+  const isLiked = post.likedBy && post.likedBy.includes(currentUser.uid);
+  
+  let imageHtml = '';
+  if (post.imageUrl) {
+    imageHtml = '<img src="' + post.imageUrl + '" class="post-image" alt="Post image">';
+  }
+  
+  postDiv.innerHTML = `
+    <div class="post-header">
+      <div class="user-avatar-small">${post.userAvatar}</div>
+      <div class="post-user-info">
+        <div class="post-user-name">${post.userName}</div>
+        <div class="post-time">${postTime}</div>
+      </div>
+    </div>
+    <div class="post-content">
+      <div class="post-text">${post.content}</div>
+      ${imageHtml}
+    </div>
+    <div class="post-stats">
+      <span>${post.likes || 0} likes</span>
+      <span>${post.comments || 0} comments</span>
+      <span>${post.shares || 0} shares</span>
+    </div>
+    <div class="post-actions-buttons">
+      <button class="post-action-button" onclick="likePost('${post.id}')">
+        ${isLiked ? '❤️' : '🤍'} Like
+      </button>
+      <button class="post-action-button" onclick="commentOnPost('${post.id}')">
+        💬 Comment
+      </button>
+      <button class="post-action-button" onclick="sharePost('${post.id}')">
+        🔄 Share
+      </button>
+    </div>
+  `;
+  
+  return postDiv;
+}
+
+window.likePost = async function(postId) {
+  try {
+    const postRef = doc(db, "posts", postId);
+    const postDoc = await getDoc(postRef);
+    
+    if (postDoc.exists()) {
+      const post = postDoc.data();
+      const likedBy = post.likedBy || [];
+      const isLiked = likedBy.includes(currentUser.uid);
+      
+      if (isLiked) {
+        // Unlike
+        const newLikedBy = likedBy.filter(uid => uid !== currentUser.uid);
+        await updateDoc(postRef, {
+          likes: (post.likes || 0) - 1,
+          likedBy: newLikedBy
+        });
+      } else {
+        // Like
+        const newLikedBy = [...likedBy, currentUser.uid];
+                await updateDoc(postRef, {
+          likes: (post.likes || 0) + 1,
+          likedBy: newLikedBy
+        });
+      }
+      
+      loadPosts();
+    }
+  } catch (error) {
+    console.error('Error liking post:', error);
+  }
+};
+
+window.commentOnPost = async function(postId) {
+  const comment = prompt('Enter your comment:');
+  if (comment && comment.trim()) {
+    try {
+      await addDoc(collection(db, "posts", postId, "comments"), {
+        userId: currentUser.uid,
+        userName: userProfileData.name,
+        comment: comment.trim(),
+        timestamp: serverTimestamp()
+      });
+      
+      // Update post comment count
+      const postRef = doc(db, "posts", postId);
+      const postDoc = await getDoc(postRef);
+      
+      if (postDoc.exists()) {
+        const post = postDoc.data();
+        await updateDoc(postRef, {
+          comments: (post.comments || 0) + 1
+        });
+      }
+      
+      loadPosts();
+    } catch (error) {
+      console.error('Error adding comment:', error);
+      alert('Error adding comment');
+    }
+  }
+};
+
+window.sharePost = async function(postId) {
+  try {
+    const postRef = doc(db, "posts", postId);
+    const postDoc = await getDoc(postRef);
+    
+    if (postDoc.exists()) {
+      const post = postDoc.data();
+      
+      // Create a new post as shared
+      await addDoc(collection(db, "posts"), {
+        userId: currentUser.uid,
+        userName: userProfileData.name,
+        userAvatar: userProfileData.name.charAt(0).toUpperCase(),
+        content: 'Shared: ' + post.content,
+        imageUrl: post.imageUrl || null,
+        originalPostId: postId,
+        isShared: true,
+        likes: 0,
+        comments: 0,
+        shares: (post.shares || 0) + 1,
+        timestamp: serverTimestamp(),
+        likedBy: []
+      });
+      
+      // Update original post share count
+      await updateDoc(postRef, {
+        shares: (post.shares || 0) + 1
+      });
+      
+      loadPosts();
+      alert('Post shared successfully!');
+    }
+  } catch (error) {
+    console.error('Error sharing post:', error);
+    alert('Error sharing post');
+  }
+};
+
+// Friend System
+async function loadFriendRequests() {
+  try {
+    const requestsRef = collection(db, "friendRequests");
+    const q = query(
+      requestsRef, 
+      where("toUserId", "==", currentUser.uid),
+      where("status", "==", "pending")
+    );
+    
+    const querySnapshot = await getDocs(q);
+    friendRequests = [];
+    
+    for (const doc of querySnapshot.docs) {
+      const request = doc.data();
+      const fromUserDoc = await getDoc(doc(db, "users", request.fromUserId));
+      
+      if (fromUserDoc.exists()) {
+        friendRequests.push({
+          id: doc.id,
+          ...request,
+          fromUser: fromUserDoc.data()
+        });
+      }
+    }
+    
+    displayFriendRequests();
+  } catch (error) {
+    console.error('Error loading friend requests:', error);
+  }
+}
+
+function displayFriendRequests() {
+  const container = document.getElementById('friendRequestsGrid');
+  container.innerHTML = '';
+  
+  if (friendRequests.length === 0) {
+    container.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No friend requests</div>';
+    return;
+  }
+  
+  friendRequests.forEach(request => {
+    const requestElement = createFriendRequestElement(request);
+    container.appendChild(requestElement);
+  });
+}
+
+function createFriendRequestElement(request) {
+  const element = document.createElement('div');
+  element.className = 'friend-request-card';
+  
+  element.innerHTML = `
+    <div class="friend-avatar">${request.fromUser.name.charAt(0).toUpperCase()}</div>
+    <div class="friend-info">
+      <div class="friend-name">${request.fromUser.name}</div>
+      <div class="friend-mutual">2 mutual friends</div>
+    </div>
+    <div class="friend-actions">
+      <button class="accept-button" onclick="acceptFriendRequest('${request.id}')">Accept</button>
+      <button class="reject-button" onclick="rejectFriendRequest('${request.id}')">Reject</button>
+    </div>
+  `;
+  
+  return element;
+}
+
+window.acceptFriendRequest = async function(requestId) {
+  try {
+    const requestRef = doc(db, "friendRequests", requestId);
+    const requestDoc = await getDoc(requestRef);
+    
+    if (requestDoc.exists()) {
+      const request = requestDoc.data();
+      
+      // Update request status
+      await updateDoc(requestRef, {
+        status: 'accepted',
+        acceptedAt: serverTimestamp()
+      });
+      
+      // Create friendship in both directions
+      await setDoc(doc(db, "friendships", currentUser.uid + '_' + request.fromUserId), {
+        user1: currentUser.uid,
+        user2: request.fromUserId,
+        createdAt: serverTimestamp()
+      });
+      
+      loadFriendRequests();
+      loadFriends();
+    }
+  } catch (error) {
+    console.error('Error accepting friend request:', error);
+  }
+};
+
+window.rejectFriendRequest = async function(requestId) {
+  try {
+    await updateDoc(doc(db, "friendRequests", requestId), {
+      status: 'rejected',
+      rejectedAt: serverTimestamp()
+    });
+    
+    loadFriendRequests();
+  } catch (error) {
+    console.error('Error rejecting friend request:', error);
+  }
+};
+
+async function loadFriends() {
+  try {
+    const friendshipsRef = collection(db, "friendships");
+    const q = query(
+      friendshipsRef,
+      where("user1", "==", currentUser.uid)
+    );
+    
+    const querySnapshot = await getDocs(q);
+    friends = [];
+    
+    for (const doc of querySnapshot.docs) {
+      const friendship = doc.data();
+      const friendId = friendship.user2;
+      const friendDoc = await getDoc(doc(db, "users", friendId));
+      
+      if (friendDoc.exists()) {
+        friends.push(friendDoc.data());
+      }
+    }
+    
+    displayFriends();
+  } catch (error) {
+    console.error('Error loading friends:', error);
+  }
+}
+
+function displayFriends() {
+  const container = document.getElementById('friendsGrid');
+  container.innerHTML = '';
+  
+  if (friends.length === 0) {
+    container.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No friends yet</div>';
+    return;
+  }
+  
+  friends.forEach(friend => {
+    const friendElement = createFriendElement(friend);
+    container.appendChild(friendElement);
+  });
+}
+
+function createFriendElement(friend) {
+  const element = document.createElement('div');
+  element.className = 'friend-card';
+  
+  element.innerHTML = `
+    <div class="friend-avatar">${friend.name.charAt(0).toUpperCase()}</div>
+    <div class="friend-info">
+      <div class="friend-name">${friend.name}</div>
+      <div class="friend-mutual">Active today</div>
+    </div>
+    <div class="friend-actions">
+      <button class="message-button" onclick="messageFriend('${friend.uid}')">Message</button>
+    </div>
+  `;
+  
+  return element;
+}
+
+window.messageFriend = function(friendId) {
+  switchTab('messenger');
+  
+  const friend = friends.find(f => f.uid === friendId);
+  if (friend) {
+    setTimeout(() => {
+      startConversation(friend);
+    }, 500);
+  }
+};
+
+// Notification System
+async function loadNotifications() {
+  try {
+    const notificationsRef = collection(db, "notifications");
+    const q = query(
+      notificationsRef,
+      where("userId", "==", currentUser.uid),
+      orderBy("timestamp", "desc")
+    );
+    
+    const querySnapshot = await getDocs(q);
+    notifications = [];
+    
+    querySnapshot.forEach(doc => {
+      notifications.push({
+        id: doc.id,
+        ...doc.data()
+      });
+    });
+    
+    displayNotifications();
+    updateNotificationBadges();
+  } catch (error) {
+    console.error('Error loading notifications:', error);
+  }
+}
+
+function displayNotifications() {
+  const container = document.getElementById('notificationsContainer');
+  container.innerHTML = '';
+  
+  if (notifications.length === 0) {
+    container.innerHTML = '<div style="text-align: center; color: #666; padding: 40px 20px;">No notifications</div>';
+    return;
+  }
+  
+  notifications.forEach(notification => {
+    const notificationElement = createNotificationElement(notification);
+    container.appendChild(notificationElement);
+  });
+}
+
+function createNotificationElement(notification) {
+  const element = document.createElement('div');
+  element.className = 'notification-card';
+  
+  const notificationTime = notification.timestamp ? formatTime(notification.timestamp) : 'Recently';
+  
+  element.innerHTML = `
+    <div class="notification-avatar">${getNotificationIcon(notification.type)}</div>
+    <div class="notification-content">
+      <div class="notification-text">${notification.message}</div>
+      <div class="notification-time">${notificationTime}</div>
+    </div>
+    ${notification.type === 'friend_request' ? 
+      '<button class="notification-action" onclick="viewFriendRequests()">View</button>' : ''}
+  `;
+  
+  return element;
+}
+
+function getNotificationIcon(type) {
+  const icons = {
+    'like': '❤️',
+    'comment': '💬',
+    'friend_request': '👥',
+    'friend_request_accepted': '✅',
+    'post': '📝'
+  };
+  return icons[type] || '🔔';
+}
+
+function updateNotificationBadges() {
+  const unreadCount = notifications.filter(n => !n.read).length;
+  
+  if (unreadCount > 0) {
+    document.getElementById('notificationBadge').textContent = unreadCount;
+    document.getElementById('notificationBadge').style.display = 'inline';
+    document.getElementById('bottomNotificationBadge').textContent = unreadCount;
+    document.getElementById('bottomNotificationBadge').style.display = 'inline';
+  } else {
+    document.getElementById('notificationBadge').style.display = 'none';
+    document.getElementById('bottomNotificationBadge').style.display = 'none';
+  }
+}
+
+window.viewFriendRequests = function() {
+  switchTab('friends');
+};
+
+// Setup online status listener
+function setupOnlineStatusListener() {
+  const onlineRef = doc(db, "onlineUsers", currentUser.uid);
+  
+  const onlineUsersRef = collection(db, "onlineUsers");
+  onSnapshot(onlineUsersRef, (snapshot) => {
+    onlineUsers.clear();
+    snapshot.forEach((doc) => {
+      if (doc.id !== currentUser.uid) {
+        onlineUsers.add(doc.id);
+      }
+    });
+    updateOnlineStatusUI();
+  });
+}
+
+// Set user online/offline status
+function setUserOnlineStatus(isOnline) {
+  if (!currentUser) return;
+  
+  const userRef = doc(db, "onlineUsers", currentUser.uid);
+  
+  if (isOnline) {
+    setDoc(userRef, {
+      uid: currentUser.uid,
+      lastSeen: serverTimestamp(),
+      status: 'online'
+    });
+  } else {
+    deleteDoc(userRef);
+  }
+}
+
+// Update online status UI
+function updateOnlineStatusUI() {
+  const conversations = document.querySelectorAll('.messenger-conversation');
+  conversations.forEach(conversation => {
+    const conversationId = conversation.getAttribute('data-conversation-id');
+    const otherUserId = getOtherUserIdFromConversationId(conversationId);
+    const onlineStatus = conversation.querySelector('.online-status');
+    
+    if (onlineStatus && otherUserId) {
+      if (onlineUsers.has(otherUserId)) {
+        onlineStatus.classList.add('active');
+      } else {
+        onlineStatus.classList.remove('active');
+      }
+    }
+  });
+  
+  const searchResults = document.querySelectorAll('.search-result-item');
+  searchResults.forEach(result => {
+    const userId = result.getAttribute('data-user-id');
+    const onlineStatus = result.querySelector('.online-status');
+    
+    if (onlineStatus && userId) {
+      if (onlineUsers.has(userId)) {
+        onlineStatus.classList.add('active');
+      } else {
+        onlineStatus.classList.remove('active');
+      }
+    }
+  });
+  
+  if (currentChatUser) {
+    const chatOnlineStatus = document.getElementById('chatOnlineStatus');
+    if (onlineUsers.has(currentChatUser.uid)) {
+      chatOnlineStatus.style.display = 'inline-block';
+    } else {
+      chatOnlineStatus.style.display = 'none';
+    }
+  }
+}
+
+// Get other user ID from conversation ID
+function getOtherUserIdFromConversationId(conversationId) {
+  if (!currentUser) return null;
+  const userIds = conversationId.split('_');
+  return userIds.find(uid => uid !== currentUser.uid);
+}
+
+// Load all users for search functionality
+async function loadAllUsers() {
+  try {
+    const usersRef = collection(db, "users");
+    const querySnapshot = await getDocs(usersRef);
+    allUsers = [];
+    
+    querySnapshot.forEach((doc) => {
+      const user = doc.data();
+      if (user.uid !== currentUser.uid && !user.uid.startsWith('demo_')) {
+        allUsers.push(user);
+      }
+    });
+  } catch (error) {
+    console.error("Error loading users:", error);
+  }
+}
+
+// Setup search functionality
+function setupSearch() {
+  const searchBox = document.getElementById('userSearchBox');
+  const searchResults = document.getElementById('searchResults');
+  
+  searchBox.addEventListener('input', function() {
+    const searchTerm = this.value.trim().toLowerCase();
+    
+    if (searchTimeout) {
+      clearTimeout(searchTimeout);
+    }
+    
+    if (searchTerm === '') {
+      searchResults.style.display = 'none';
+      return;
+    }
+    
+    searchResults.innerHTML = '<div class="search-result-item"><span class="loading"></span> Searching...</div>';
+    searchResults.style.display = 'block';
+    
+    searchTimeout = setTimeout(() => {
+      if (searchTerm.startsWith('add ')) {
+        const friendName = searchTerm.substring(4).trim();
+        if (friendName) {
+          searchResults.innerHTML = `
+            <div class="search-result-item" onclick="searchAndAddFriend('${friendName}')">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="font-size: 20px;">👤</div>
+                <div>
+                  <div style="font-weight: 600;">Add "${friendName}" as friend</div>
+                  <div style="font-size: 12px; color: #666;">Click to send friend request</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      } else {
+        searchUsersLocally(searchTerm);
+      }
+    }, 300);
+  });
+  
+  document.addEventListener('click', function(e) {
+    if (!searchBox.contains(e.target) && !searchResults.contains(e.target)) {
+      searchResults.style.display = 'none';
+    }
+  });
+}
+
+// Search users locally
+function searchUsersLocally(searchTerm) {
+  const searchResults = document.getElementById('searchResults');
+  
+  const filteredUsers = allUsers.filter(user => 
+    user.name.toLowerCase().includes(searchTerm) || 
+    user.email.toLowerCase().includes(searchTerm) ||
+    (user.address && user.address.toLowerCase().includes(searchTerm))
+  );
+  
+  searchResults.innerHTML = '';
+  
+  if (filteredUsers.length === 0) {
+    searchResults.innerHTML = '<div class="search-result-item">No users found</div>';
+    return;
+  }
+  
+  filteredUsers.forEach(async (user) => {
+    const resultItem = document.createElement('div');
+    resultItem.className = 'search-result-item';
+    resultItem.setAttribute('data-user-id', user.uid);
+    
+    const isVerified = await checkUserVerification(user.uid);
+    const verifiedBadge = isVerified ? verifiedBadgeHTML : '';
+    
+    resultItem.innerHTML = `
+      <div class="search-avatar">
+        ${user.name.charAt(0).toUpperCase()}
+        <div class="online-status ${onlineUsers.has(user.uid) ? 'active' : ''}"></div>
+      </div>
+      <div style="flex: 1;">
+        <div style="font-weight: 600; display: flex; align-items: center; gap: 5px;">
+          ${user.name}
+          ${verifiedBadge}
+        </div>
+        <div style="font-size: 12px; color: #666;">${user.email}</div>
+        <div style="font-size: 11px; color: #888; margin-top: 2px;">${user.address || 'No address'}</div>
+      </div>
+    `;
+    
+    resultItem.addEventListener('click', () => {
+      startConversation(user);
+      document.getElementById('userSearchBox').value = '';
+      searchResults.style.display = 'none';
+    });
+    
+    searchResults.appendChild(resultItem);
+  });
+}
+
+window.searchAndAddFriend = async function(searchTerm) {
+  try {
+    const usersRef = collection(db, "users");
+    const q = query(
+      usersRef,
+      where("name", ">=", searchTerm),
+      where("name", "<=", searchTerm + '\uf8ff')
+    );
+    
+    const querySnapshot = await getDocs(q);
+    const searchResults = [];
+    
+    querySnapshot.forEach((doc) => {
+      const user = doc.data();
+      if (user.uid !== currentUser.uid) {
+        searchResults.push(user);
+      }
+    });
+    
+    if (searchResults.length > 0) {
+      const user = searchResults[0];
+      await sendFriendRequest(user.uid);
+      alert('Friend request sent to ' + user.name);
+      document.getElementById('userSearchBox').value = '';
+      document.getElementById('searchResults').style.display = 'none';
+    } else {
+      alert('No user found with that name');
+    }
+  } catch (error) {
+    console.error('Error searching user:', error);
+    alert('Error sending friend request');
+  }
+};
+
+async function sendFriendRequest(toUserId) {
+  try {
+    // Check if request already exists
+    const requestsRef = collection(db, "friendRequests");
+    const q = query(
+      requestsRef,
+      where("fromUserId", "==", currentUser.uid),
+      where("toUserId", "==", toUserId),
+      where("status", "==", "pending")
+    );
+    
+    const querySnapshot = await getDocs(q);
+    
+    if (!querySnapshot.empty) {
+      alert('Friend request already sent');
+      return;
+    }
+    
+    // Create new friend request
+    await addDoc(collection(db, "friendRequests"), {
+      fromUserId: currentUser.uid,
+      toUserId: toUserId,
+      status: 'pending',
+      createdAt: serverTimestamp()
+    });
+    
+    alert('Friend request sent successfully!');
+    
+  } catch (error) {
+    console.error('Error sending friend request:', error);
+    throw error;
+  }
+}
+
+// Setup message sending
+function setupMessageSending() {
+  document.getElementById('messengerSendButton').addEventListener('click', sendMessage);
+  document.getElementById('messengerChatInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      sendMessage();
+    }
+  });
+}
+
+// Start a new conversation
+async function startConversation(user) {
+  const conversationId = generateConversationId(currentUser.uid, user.uid);
+  currentChatUser = user;
+  openChat(user);
+  await loadOrCreateConversation(conversationId, user);
+}
+
+// Generate unique conversation ID
+function generateConversationId(uid1, uid2) {
+  return [uid1, uid2].sort().join('_');
+}
+
+// Load or create conversation
+async function loadOrCreateConversation(conversationId, user) {
+  const conversationRef = doc(db, "conversations", conversationId);
+  const conversationSnap = await getDoc(conversationRef);
+  
+  if (!conversationSnap.exists()) {
+    const currentUserDoc = await getDoc(doc(db, "users", currentUser.uid));
+    const currentUserName = currentUserDoc.exists() ? currentUserDoc.data().name : "User";
+    
+    await setDoc(conversationRef, {
+      participants: [currentUser.uid, user.uid],
+      participantNames: {
+        [currentUser.uid]: currentUserName,
+        [user.uid]: user.name
+      },
+      lastMessage: "",
+      lastMessageTime: serverTimestamp(),
+      createdAt: serverTimestamp()
+    });
+  }
+  
+  loadMessages(conversationId);
+}
+
+// Load messages for a conversation
+function loadMessages(conversationId) {
+  const messagesContainer = document.getElementById('messengerChatMessages');
+  messagesContainer.innerHTML = '<div class="search-result-item"><span class="loading"></span> Loading messages...</div>';
+  
+  const messagesRef = collection(db, "conversations", conversationId, "messages");
+  const q = query(messagesRef, orderBy("timestamp", "asc"));
+  
+  onSnapshot(q, (snapshot) => {
+    messagesContainer.innerHTML = '';
+    
+    if (snapshot.empty) {
+      messagesContainer.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No messages yet. Start the conversation!</div>';
+      return;
+    }
+    
+    snapshot.forEach((doc) => {
+      const message = doc.data();
+      addMessageToChat(message.text, formatTime(message.timestamp), message.senderId === currentUser.uid ? 'me' : 'them');
+    });
+    
+    scrollToBottom();
+  });
+}
+
+// Setup conversations listener
+function setupConversationsListener() {
+  if (!currentUser) return;
+  
+  const conversationsRef = collection(db, "conversations");
+  const q = query(conversationsRef, where("participants", "array-contains", currentUser.uid));
+  
+  onSnapshot(q, (snapshot) => {
+    const inboxContainer = document.getElementById('inboxContainer');
+    const noConversations = document.getElementById('noConversations');
+    
+    if (snapshot.empty) {
+      noConversations.style.display = 'block';
+      inboxContainer.innerHTML = '';
+      return;
+    }
+    
+    noConversations.style.display = 'none';
+    inboxContainer.innerHTML = '';
+    
+    const conversations = [];
+    snapshot.forEach((doc) => {
+      conversations.push({
+        id: doc.id,
+        ...doc.data()
+      });
+    });
+    
+    conversations.sort((a, b) => {
+      const timeA = a.lastMessageTime ? a.lastMessageTime.toDate().getTime() : 0;
+      const timeB = b.lastMessageTime ? b.lastMessageTime.toDate().getTime() : 0;
+      return timeB - timeA;
+    });
+    
+    conversations.forEach((conversation) => {
+      const otherUserId = conversation.participants.find(uid => uid !== currentUser.uid);
+      const otherUserName = conversation.participantNames[otherUserId];
+      addConversationToInbox(conversation, conversation.id, otherUserName);
+    });
+  });
+}
+
+// Add conversation to inbox
+function addConversationToInbox(conversation, conversationId, otherUserName) {
+  const inboxContainer = document.getElementById('inboxContainer');
+  const otherUserId = getOtherUserIdFromConversationId(conversationId);
+  
+  const conversationElement = document.createElement('div');
+  conversationElement.className = 'messenger-conversation';
+  conversationElement.setAttribute('data-conversation-id', conversationId);
+  
+  checkUserVerification(otherUserId).then(isVerified => {
+    const verifiedBadge = isVerified ? verifiedBadgeHTML : '';
+    
+    conversationElement.innerHTML = `
+      <div class="messenger-avatar">
+        ${otherUserName.charAt(0).toUpperCase()}
+        <div class="online-status ${onlineUsers.has(otherUserId) ? 'active' : ''}"></div>
+      </div>
+      <div class="messenger-conversation-info">
+        <div class="messenger-conversation-header">
+          <span class="messenger-conversation-name">${otherUserName}${verifiedBadge}</span>
+          <span class="messenger-conversation-time">${formatTime(conversation.lastMessageTime)}</span>
+        </div>
+        <div class="messenger-conversation-preview">${conversation.lastMessage || 'Start a conversation'}</div>
+      </div>
+    `;
+  });
+  
+  conversationElement.addEventListener('click', async () => {
+    const otherUserId = conversation.participants.find(uid => uid !== currentUser.uid);
+    const userDoc = await getDoc(doc(db, "users", otherUserId));
+    
+    if (userDoc.exists()) {
+      currentChatUser = userDoc.data();
+      openChat(currentChatUser);
+      loadMessages(conversationId);
+    }
+  });
+  
+  inboxContainer.appendChild(conversationElement);
+}
+
+// Open chat with a user
+function openChat(user) {
+  checkUserVerification(user.uid).then(isVerified => {
+    const verifiedBadge = isVerified ? verifiedBadgeHTML : '';
+    
+    document.getElementById('chatUserName').innerHTML = user.name + verifiedBadge;
+  });
+  
+  const chatOnlineStatus = document.getElementById('chatOnlineStatus');
+  if (onlineUsers.has(user.uid)) {
+    chatOnlineStatus.style.display = 'inline-block';
+  } else {
+    chatOnlineStatus.style.display = 'none';
+  }
+  
+  document.getElementById('messengerChatView').classList.add('active');
+}
+
+// Go back to messenger from chat
+window.goBackToMessenger = function() {
+  document.getElementById('messengerChatView').classList.remove('active');
+  currentChatUser = null;
+}
+
+// Add message to chat UI
+function addMessageToChat(text, time, sender) {
+  const messageDiv = document.createElement('div');
+  messageDiv.classList.add('messenger-message');
+  messageDiv.classList.add(sender === 'me' ? 'messenger-sent' : 'messenger-received');
+  
+  messageDiv.innerHTML = `
+    <div class="messenger-message-text">${text}</div>
+    <div class="messenger-message-time">${time}</div>
+  `;
+  
+  document.getElementById('messengerChatMessages').appendChild(messageDiv);
+}
+
+// Send message
+async function sendMessage() {
+  const messageText = document.getElementById('messengerChatInput').value.trim();
+  if (messageText === '' || !currentChatUser) return;
+  
+  const conversationId = generateConversationId(currentUser.uid, currentChatUser.uid);
+  
+  try {
+    await addDoc(collection(db, "conversations", conversationId, "messages"), {
+      text: messageText,
+      senderId: currentUser.uid,
+      timestamp: serverTimestamp()
+    });
+    
+    await updateDoc(doc(db, "conversations", conversationId), {
+      lastMessage: messageText,
+      lastMessageTime: serverTimestamp()
+    });
+    
+    document.getElementById('messengerChatInput').value = '';
+    
+  } catch (error) {
+    console.error("Error sending message:", error);
+    alert("Error sending message");
+  }
+}
+
+// Format timestamp
+function formatTime(timestamp) {
+  if (!timestamp) return 'Just now';
+  
+  try {
+    const date = timestamp.toDate();
+    const now = new Date();
+    const diff = now.getTime() - date.getTime();
+    
+    if (diff < 60000) {
+      return 'Just now';
+    } else if (diff < 3600000) {
+      const minutes = Math.floor(diff / 60000);
+      return minutes + 'm ago';
+    } else if (diff < 86400000) {
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    } else {
+      return date.toLocaleDateString();
+    }
+  } catch (error) {
+    return 'Recently';
+  }
+}
+
+// Scroll to bottom of messages
+function scrollToBottom() {
+  const messagesContainer = document.getElementById('messengerChatMessages');
+  setTimeout(() => {
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }, 100);
+}
+
+// Verification System Functions
+window.openVerificationModal = function() {
+  document.getElementById('verificationModal').style.display = 'flex';
+}
+
+window.closeVerificationModal = function() {
+  document.getElementById('verificationModal').style.display = 'none';
+}
+
+window.submitVerificationRequest = async function() {
+  if (!currentUser) return;
+  
+  const reason = document.getElementById('verificationReason').value.trim();
+  const category = document.getElementById('verificationCategory').value;
+  
+  if (!reason) {
+    alert('Please explain why you should be verified.');
+    return;
+  }
+  
+  try {
+    await addDoc(collection(db, "verificationRequests"), {
+      userId: currentUser.uid,
+      userName: userProfileData.name,
+      userEmail: userProfileData.email,
+      reason: reason,
+      category: category,
+      status: 'pending',
+      createdAt: serverTimestamp(),
+      reviewedBy: null,
+      reviewedAt: null
+    });
+    
+    document.getElementById('verificationStatus').textContent = 'Pending';
+    document.getElementById('verificationStatus').className = 'status-pending';
+    
+    closeVerificationModal();
+    alert('Verification request submitted successfully! We will review your application.');
+    
+  } catch (error) {
+    console.error('Error submitting verification request:', error);
+    alert('Error submitting request. Please try again.');
+  }
+}
+
+// Load verification status
+async function loadVerificationStatus() {
+  if (!currentUser) return;
+  
+  try {
+    const verificationRef = collection(db, "verifiedUsers");
+    const q = query(verificationRef, where("userId", "==", currentUser.uid));
+    const querySnapshot = await getDocs(q);
+    
+    if (!querySnapshot.empty) {
+      const verificationData = querySnapshot.docs[0].data();
+      document.getElementById('verificationStatus').textContent = 'Verified';
+      document.getElementById('verificationStatus').className = 'status-approved';
+    } else {
+      const requestsRef = collection(db, "verificationRequests");
+      const requestQuery = query(
+        requestsRef, 
+        where("userId", "==", currentUser.uid),
+        where("status", "==", "pending")
+      );
+      const requestSnapshot = await getDocs(requestQuery);
+      
+      if (!requestSnapshot.empty) {
+        document.getElementById('verificationStatus').textContent = 'Pending';
+        document.getElementById('verificationStatus').className = 'status-pending';
+      }
+    }
+  } catch (error) {
+    console.error('Error loading verification status:', error);
+  }
+}
+
+// Check if a user is verified
+async function checkUserVerification(userId) {
+  try {
+    const verificationRef = collection(db, "verifiedUsers");
+    const q = query(verificationRef, where("userId", "==", userId));
+    const querySnapshot = await getDocs(q);
+    return !querySnapshot.empty;
+  } catch (error) {
+    console.error('Error checking verification:', error);
+    return false;
+  }
+}
+
+// Setup social listeners
+function setupSocialListeners() {
+  if (!currentUser) return;
+  
+  // Posts listener
+  const postsRef = collection(db, "posts");
+  const postsQuery = query(postsRef, orderBy("timestamp", "desc"));
+  
+  onSnapshot(postsQuery, (snapshot) => {
+    posts = [];
+    snapshot.forEach((doc) => {
+      posts.push({
+        id: doc.id,
+        ...doc.data()
+      });
+    });
+    displayPosts();
+  });
+  
+  // Friend requests listener
+  const requestsRef = collection(db, "friendRequests");
+  const requestsQuery = query(
+    requestsRef, 
+    where("toUserId", "==", currentUser.uid),
+    where("status", "==", "pending")
+  );
+  
+  onSnapshot(requestsQuery, (snapshot) => {
+    friendRequests = [];
+    snapshot.forEach(async (doc) => {
+      const request = doc.data();
+      const fromUserDoc = await getDoc(doc(db, "users", request.fromUserId));
+      
+      if (fromUserDoc.exists()) {
+        friendRequests.push({
+          id: doc.id,
+          ...request,
+          fromUser: fromUserDoc.data()
+        });
+      }
+      displayFriendRequests();
+    });
+  });
+}
+
+// Logout function
+window.logout = async function() {
+  try {
+    setUserOnlineStatus(false);
+    await signOut(auth);
+    document.getElementById('socialContainer').classList.remove('active');
+    document.getElementById('sideMenu').classList.remove('active');
+    document.getElementById('menuOverlay').classList.remove('active');
+    document.querySelector('footer').style.display = 'block';
+    goBackToMessenger();
+    currentUser = null;
+    currentChatUser = null;
+    allUsers = [];
+    userProfileData = null;
+    onlineUsers.clear();
+    posts = [];
+    friends = [];
+    friendRequests = [];
+    notifications = [];
+  } catch (e) {
+    console.error("Logout error:", e);
+  }
+};
+
+// Handle page visibility change
+document.addEventListener('visibilitychange', function() {
+  if (currentUser) {
+    if (document.hidden) {
+      setUserOnlineStatus(false);
+    } else {
+      setUserOnlineStatus(true);
+    }
+  }
+});
+
+// Handle page unload
+window.addEventListener('beforeunload', function() {
+  if (currentUser) {
+    setUserOnlineStatus(false);
+  }
+});
+
+// Initialize the app
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    currentUser = user;
+    setUserOnlineStatus(true);
+    loadUserData();
+    loadAllUsers();
+    showSocial();
+    setupConversationsListener();
+    setupOnlineStatusListener();
+    setupSocialListeners();
+  } else {
+    setUserOnlineStatus(false);
+  }
+});
+
+// Error handling
+window.addEventListener('error', function(e) {
+  console.log('Error caught:', e.message);
+});
+
+console.log("GEN-Z Social Platform initialized");
+</script>
+</body>
+</html>
